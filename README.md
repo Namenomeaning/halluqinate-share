@@ -1,0 +1,19 @@
+# halluqinate-share
+
+Prompts and skills from [halluqinate](https://github.com/Namenomeaning) videos about AI coding and AI agents.
+
+| Skill | What it does | Source |
+| --- | --- | --- |
+| [`/delete-comment`](delete-comment/) | Sorts every code comment into four kinds and deletes the useless ones. | Matt Pocock's prompt |
+
+## Install a skill in Claude Code
+
+Copy the skill's folder into your project's `.claude/skills/`:
+
+```sh
+git clone https://github.com/Namenomeaning/halluqinate-share
+mkdir -p .claude/skills
+cp -r halluqinate-share/delete-comment .claude/skills/
+```
+
+Then type `/delete-comment` in Claude Code.
