@@ -5,6 +5,7 @@ Prompts and skills from [halluqinate](https://github.com/Namenomeaning) videos a
 | Skill | What it does | Source |
 | --- | --- | --- |
 | [`/delete-comment`](delete-comment/) | Sorts every code comment into four kinds and deletes the useless ones. | Matt Pocock's prompt |
+| [`/gardener`](gardener/) | Finds the mistakes agents keep repeating, pulls them out, and adds a check so they can't grow back. | Lauren Tan's codebase gardener |
 
 ## Install a skill in Claude Code
 
