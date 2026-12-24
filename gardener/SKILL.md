@@ -17,11 +17,11 @@ Assume every contributor is an agent that reads only the files it opened, copies
    - a rule in the instruction file that the code breaks;
    - a lint suppression creeping in.
 
-   Group them into kinds. Done when each kind has its evidence: the files and commits where it shows. A kind counts once it has shown up twice.
+   Leave alone generated files, and code that a comment or a rule says differs on purpose.
 
-2. **Pull each weed.** For each kind, keep one way and delete the others: point every caller of a copied helper at the original, then delete the copy; delete comments that repeat the code; delete the old way an agent would copy. Done when one way is left for each kind.
+   Group them into kinds. A kind counts once it has shown up twice. Rank the kinds by how many fixes each one caused, and take three at most. Done when each kind you take has its evidence: the files and commits where it shows.
 
-3. **Stop it growing back.** Fix each kind at the highest level that works:
+2. **Stop it growing back.** Do this before you clean up, so no new copy lands while you work. Fix each kind at the highest level that works:
    1. **Structure.** Give each job one owner and hide internals, so the wrong import fails.
    2. **Types.** Make the bad state impossible to write.
    3. **A lint rule.** If bad code still compiles, add a lint or CI check. Its error names what to use instead, for example `Use formatDate from utils/date.ts`. If the pattern is still common, ratchet: allow the count that remains and fail on any more.
@@ -30,9 +30,13 @@ Assume every contributor is an agent that reads only the files it opened, copies
 
    Done when each kind has its check, and the check fails on a real past mistake from step 1. Run it once against that mistake to prove it.
 
-4. **Deliver small.** One small pull request per weed, each with its check. Never merge your own pull requests without the owner's approval.
+3. **Pull the weed.** Keep one way and delete the others: point every caller of a copied helper at the original, then delete the copy; delete comments that repeat the code; delete the old way an agent would copy. Two copies can look the same and act differently, so compare how they behave before you merge them, and keep a difference that a caller needs. Done when one way is left, or, for a ratchet, when the allowed count is lower than when you started.
 
-5. **Report.** For each kind: what you pulled, the evidence, the level you picked and why a higher one did not work, and the check that now stops it. If you found nothing, say so in one line.
+4. **Prove nothing broke.** Run the project's tests, types, and lint on the result. A weed whose fix you cannot check goes in the report, not in a pull request.
+
+5. **Deliver small.** One small pull request per weed, each with its check. If a weed already has an open pull request, or the owner closed one for it, skip it. Never merge your own pull requests without the owner's approval.
+
+6. **Report.** For each kind: what you pulled, the evidence, the level you picked and why a higher one did not work, and the check that now stops it. List the kinds you left for the next run. If you found nothing, say so in one line.
 
 ## Run it again
 
@@ -40,4 +44,4 @@ Run `/gardener` after a busy week, or each time you catch an agent repeating a m
 
 ## Source
 
-The idea is Lauren Tan's: samwise, the codebase gardener she introduced on X on 5 December 2026 (https://x.com/poteto/status/2129302748898484386), and her principle from the talk "All Code Is Slop (Except Mine)": trust the test, not the agent (https://www.youtube.com/watch?v=O_zcc6Xl12g). The ladder in step 3 follows her `/correct` skill in pstack (https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md).
+The idea is Lauren Tan's: samwise, the codebase gardener she introduced on X on 5 December 2026 (https://x.com/poteto/status/2129302748898484386), and her principle from the talk "All Code Is Slop (Except Mine)": trust the test, not the agent (https://www.youtube.com/watch?v=O_zcc6Xl12g). The ladder in step 2 follows her `/correct` skill in pstack (https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md).
