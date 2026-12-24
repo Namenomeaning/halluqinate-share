@@ -11,9 +11,10 @@ Copy this folder into your project's `.claude/skills/`, then type `/gardener`, o
 ## What it does
 
 1. Reads recent changes and finds the weeds: comments everywhere, a rule the code breaks, a second copy of a function that already exists.
-2. Keeps one way for each and deletes the rest.
+2. Takes the ones that caused the most fixes, three at most.
 3. Adds a check for each that fails if it grows back, with an error that names what to use instead.
-4. Opens one small pull request per weed, and never merges without you.
+4. Keeps one way for each, deletes the rest, and runs your tests.
+5. Opens one small pull request per weed, and never merges without you.
 
 ## Sources
 
