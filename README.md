@@ -6,6 +6,7 @@ Prompts and skills from [halluqinate](https://github.com/Namenomeaning) videos a
 | --- | --- | --- |
 | [`/delete-comment`](delete-comment/) | Sorts every code comment into four kinds and deletes the useless ones. | Matt Pocock's prompt |
 | [`/gardener`](gardener/) | Finds the mistakes agents keep repeating, pulls them out, and adds a check so they can't grow back. | Lauren Tan's codebase gardener |
+| [`doctor`](doctor/) | Checks your rules, skills and prompts against the official guide of the model you use, for Codex, Gemini and other agents. | Anthropic's prompt-audit guide |
 
 ## Install a skill in Claude Code
 
@@ -18,3 +19,5 @@ cp -r halluqinate-share/delete-comment .claude/skills/
 ```
 
 Then type `/delete-comment` in Claude Code.
+
+For Codex, Gemini CLI and Antigravity, see [`doctor`](doctor/#install).

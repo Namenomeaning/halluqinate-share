@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctor report: {{project}}</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f0e3;--ink:#14292d;--soft:#4c6266;--petrol:#1d5560;--line:#d8cdb4;--before:#f4d9d2;--before-ink:#8c2f20;--after:#d9e8cf;--after-ink:#2f5e22;--same:#ece4d0;--note:#eee0b8}
+@media (prefers-color-scheme:dark){:root{--bg:#153238;--ink:#f3ecdc;--soft:#b5c6c5;--petrol:#8fcbd3;--line:#2f565e;--before:#4a2c2c;--before-ink:#ffb4a5;--after:#24462f;--after-ink:#b4e3a0;--same:#1d4048;--note:#4a4124}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+header{background:#1d5560;color:#f6f0e3;padding:28px 20px}
+header>*,main,footer>*{max-width:760px;margin-left:auto;margin-right:auto}
+header a{color:inherit}
+h1{margin-top:0;margin-bottom:14px;font-size:30px;line-height:1.2}
+header p{margin-top:0;margin-bottom:10px}
+.warn{background:#f6e3a6;color:#2b2405;padding:10px 14px;font-weight:600}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0;margin-top:18px;margin-bottom:0;list-style:none}
+.counts li{background:#26646f;padding:10px 4px;text-align:center;font-size:15px}
+.counts b{display:block;font-size:30px;line-height:1.2}
+main{padding:8px 20px 24px}
+@media (min-width:800px){main{max-width:800px}}
+h2{margin:30px 0 0;font-size:22px;color:var(--petrol)}
+a{color:var(--petrol)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px}
+article{border-top:1px solid var(--line);padding:18px 0 6px;margin-top:12px}
+h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 10px;font-size:18px}
+.label{background:#1d5560;color:#f6f0e3;padding:0 10px}
+h3 code{font-weight:400;color:var(--soft)}
+.tag{background:var(--note);padding:0 8px;font-size:15px;font-weight:600}
+pre{position:relative;margin:0;padding:8px 12px 8px 32px;white-space:pre-wrap;line-height:1.5}
+pre::before{position:absolute;left:12px}
+.before{background:var(--before)}.before::before{content:"\2212";color:var(--before-ink)}
+.after{background:var(--after)}.after::before{content:"+";color:var(--after-ink)}
+.same{background:var(--same)}
+article p{margin:10px 0}
+.ask{background:var(--note);padding:10px 14px}
+.basis{font-size:16px;color:var(--soft)}
+.keep{padding:0;list-style:none}
+.keep li{border-top:1px solid var(--line);padding:10px 0}
+footer{border-top:4px solid #26646f;padding:22px 20px 34px}
+footer p{margin-top:0;margin-bottom:8px}
+.reply{font-size:21px;font-weight:600}
+.reply code{font-size:inherit;white-space:nowrap}
+</style>
+</head>
+<body>
+<!-- Fill the {{...}} parts and repeat blocks as needed; drop what has nothing in it. Escape & < > " in all filled text. -->
+<header>
+<h1>Doctor report: {{project}}</h1>
+<p><b>Model:</b> <code>{{model}}</code>. {{where the name came from}}</p>
+<p class="warn">No guide for {{model}}. Nearest: {{what it covers}}.</p><!-- only when there is no exact guide -->
+<p><b>Guide:</b> <a href="{{url}}">{{title}}</a>. {{how well it fits}}</p>
+<p><b>Read:</b> {{files}}. <b>Skipped:</b> {{files and why}}.</p>
+<ul class="counts"><li><b>{{n}}</b>clashes</li><li><b>{{n}}</b>drop</li><li><b>{{n}}</b>fix</li><li><b>{{n}}</b>keep</li></ul>
+</header>
+<main>
+<h2>Clashes</h2><!-- then <h2>Drop</h2> with D1.., <h2>Fix</h2> with F1.. -->
+<article>
+<h3><span class="label">C1</span><code>{{file:line}}</code><span class="tag">optional</span></h3>
+<pre class="before">{{words now}}</pre>
+<pre class="same">{{the other line, unchanged}}</pre><!-- clashes only -->
+<pre class="after">{{new words}}</pre><!-- none for a drop -->
+<p>{{one sentence of reason}}</p>
+<p class="ask">{{question for the author}}</p><!-- only when it is their call -->
+<p class="basis">Guide, <a href="{{url}}">{{page}}</a>: <q>{{quote}}</q></p><!-- or: <p class="basis">General</p> -->
+</article>
+<h2>Questions</h2><!-- findings with no edit to apply -->
+<article><h3><code>{{file:line}}</code></h3><p class="ask">{{question}}</p></article>
+<h2>Keep</h2>
+<ul class="keep"><li><code>{{file:line}}</code> {{what and why}}</li></ul>
+</main>
+<footer>
+<p class="reply">Reply with the labels to apply, for example <code>C1 D1</code></p>
+<p>A removal is a guess until tried: apply one, run a task the line was for, and put it back if the result gets worse.</p>
+</footer>
+</body>
+</html>
